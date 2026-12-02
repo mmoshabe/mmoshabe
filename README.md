@@ -25,6 +25,14 @@ The business side of the same system: options and build vs buy, an ROI model wit
 - **About 3-month payback** at 1,500 tickets a month, and **don't build below about 300 a month**
 - LLM spend is about 3% of the running cost; help-centre coverage is the real lever
 
+#### 🛡️ AI governance, enforced in code: [ai-governance-kit](https://github.com/mmoshabe/ai-governance-kit) · [case study](https://moshnephtally.vercel.app/ai-governance)
+Governance that lives where the data flows, not in a PDF. A **data-protection gateway** sits between a team's AI tools (coding agents, n8n, Make, Zapier) and the provider: it **blocks** card numbers, credentials and health data, **masks** SA ID numbers and contact details (restoring them in the reply), checks the AI's output, and keeps a tamper-evident audit log that never stores the values.
+
+- **Controls as code:** 14 controls mapped to POPIA, GDPR, HIPAA, PCI DSS, ISO/IEC 27001 and SOC 2; the 8 technical ones are proven by tests that write dated audit evidence, and CI fails if anyone loosens card, credential or health blocking
+- **A POPIA-first team training pack:** 10 modules and 5 annexures with scenarios, answer keys, a tabletop exercise, a ready-to-use `AGENTS.md`, a no-code procedure, and filled-in impact-assessment and incident templates
+- **Verified, not generated:** it started from an AI chatbot conversation; checking every claim against the primary texts found 20+ errors, including a card detector that would have blocked every valid **SA ID number**
+- Python · FastAPI · deterministic detection (Luhn, checksums) · hash-chained audit log · GitHub Actions
+
 #### 💬 Implementation: [ai-booking-assistant](https://github.com/mmoshabe/ai-booking-assistant)
 Live at a real South African beauty salon. A website enquiry reaches the owner seconds later, already sorted, with a suggested reply drafted from the salon's own price list and logged to a Google Sheet. A person always sends the reply.
 
@@ -73,6 +81,6 @@ The same AI lead-qualification workflow built on **n8n, Make and Zapier** for a 
 
 ---
 
-**How I work:** measure before claiming, keep humans in the loop where mistakes cost money, and write down the trade-offs.
+**How I work:** measure before claiming, keep humans in the loop where mistakes cost money, verify what AI tells me, and write down the trade-offs.
 
 **Stack:** Python · TypeScript · Claude / Anthropic API · RAG (Voyage AI) · MCP · FastAPI · n8n · Make · Zapier · Postgres · Vercel · Slack & Google APIs · Docker
