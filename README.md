@@ -33,6 +33,14 @@ Governance that lives where the data flows, not in a PDF. A **data-protection ga
 - **Verified, not generated:** it started from an AI chatbot conversation; checking every claim against the primary texts found 20+ errors, including a card detector that would have blocked every valid **SA ID number**
 - Python · FastAPI · deterministic detection (Luhn, checksums) · hash-chained audit log · GitHub Actions
 
+#### 🎯 Implementation: [brand-prospector](https://github.com/mmoshabe/brand-prospector)
+Sponsorship prospecting with Claude and Salesforce. A salesperson clicks **Request Brand Research** on an Account; Claude researches the brand's sponsorships, priorities and conflicts with a source for every fact and drafts outreach; code checks the draft; the result comes back to Salesforce for a person to approve.
+
+- **Checks in code:** a draft fails if it cites a link the search never returned, uses numbers found in neither the research nor the brief, or rates a brand highly despite a known conflict. On three real brands it caught exactly that: a 4/5 fit despite a rival naming-rights deal
+- **Salesforce org as code:** a sponsorship sales process (stages, record type, Path), products and price book, external-ID upserts so syncs never duplicate, validation rules that make the human approval impossible to skip, Flows for the valuation handoff and stale research, and an approval process for large naming-rights deals
+- **Roles, not people:** it suggests a role to approach, never a named contact, so no personal data is scraped
+- Python · Claude web search + structured outputs · Salesforce REST (composite) · Salesforce DX · GitHub Actions
+
 #### 💬 Implementation: [ai-booking-assistant](https://github.com/mmoshabe/ai-booking-assistant)
 Live at a real South African beauty salon. A website enquiry reaches the owner seconds later, already sorted, with a suggested reply drafted from the salon's own price list and logged to a Google Sheet. A person always sends the reply.
 
