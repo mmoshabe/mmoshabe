@@ -41,6 +41,14 @@ Sponsorship prospecting with Claude and Salesforce. A salesperson clicks **Reque
 - **Roles, not people:** it suggests a role to approach, never a named contact, so no personal data is scraped
 - Python · Claude web search + structured outputs · Salesforce REST (composite) · Salesforce DX · GitHub Actions
 
+#### 📬 Implementation: [outreach-hub](https://github.com/mmoshabe/outreach-hub)
+A proof of concept for a sales team where everyone runs their own AI agent. Salespeople keep working in **Outlook**; behind it, **one shared prospect list** means nobody approaches a brand a colleague already owns, and everyone sees which openings get replies.
+
+- **One owner per brand:** a second approach is stopped with who and when ("Sam has been working Lumio Pay since 9 Dec"); claims expire after 60 days without activity
+- **Shared criteria, decision-makers only:** brands scored on the team's agreed signals (US expansion, IPO, funding); enrichment exports filtered to people who can approve a budget, each stored once
+- **Drafts checked before they reach Outlook:** invented numbers, the wrong first name, placeholders and pushy phrasing fail the draft; a person always presses Send
+- Python · Claude structured outputs · Outlook drafts (.eml, Microsoft Graph) · SQLite · fictional data
+
 #### 💬 Implementation: [ai-booking-assistant](https://github.com/mmoshabe/ai-booking-assistant)
 Live at a real South African beauty salon. A website enquiry reaches the owner seconds later, already sorted, with a suggested reply drafted from the salon's own price list and logged to a Google Sheet. A person always sends the reply.
 
